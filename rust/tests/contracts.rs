@@ -245,3 +245,22 @@ fn stored_review() {
     assert!(rx.recv().unwrap().starts_with("GET /v1/reviews/stored_01"));
     worker.join().unwrap()
 }
+
+#[test]
+fn expired_quote_cannot_submit() {
+    let mut input: NearIntent =
+        serde_json::from_value(fixtures()["cases"][0]["input"].clone()).unwrap();
+    input.deadline = "2000-01-01T00:00:00Z".into();
+    let mut called = false;
+    let result = review_and_submit_intent(
+        &input,
+        |a| Ok(decision(a, Verdict::Allow)),
+        |_| {
+            called = true;
+            Ok(())
+        },
+        &Cancellation::new(),
+    );
+    assert!(result.is_err());
+    assert!(!called);
+}

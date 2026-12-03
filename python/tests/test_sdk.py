@@ -264,3 +264,12 @@ class TransportTests(unittest.TestCase):
         )
 
 
+
+class ExpiryTests(unittest.TestCase):
+    def test_allowed_review_does_not_submit_expired_quote(self):
+        value = NearIntent(**{**FIXTURES["cases"][0]["input"], "deadline": "2000-01-01T00:00:00Z"})
+        calls = []
+        reviewer = lambda a: Review.parse({"ok": True, "request_id": a.request_id, "analysis_status": "completed", "verdict": "allow", "risk_score": 0, "environment": "sandbox"}, a.request_id)
+        with self.assertRaises(ProximusError):
+            review_and_submit_intent(value, reviewer, lambda _: calls.append(True))
+        self.assertFalse(calls)

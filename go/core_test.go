@@ -246,3 +246,17 @@ func TestAdditionalDecisionMetadata(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestExpiredQuoteCannotSubmit(t *testing.T) {
+	cases, _ := fixtures(t)
+	var input NearIntent
+	if err := json.Unmarshal(cases[0].Input, &input); err != nil {
+		t.Fatal(err)
+	}
+	input.Deadline = "2000-01-01T00:00:00Z"
+	called := false
+	_, _, err := ReviewAndSubmitIntent(context.Background(), input, func(_ context.Context, a Action) (Review, error) { return decision(a, Allow), nil }, func(_ context.Context, _ Action) (bool, error) { called = true; return true, nil })
+	if err == nil || called {
+		t.Fatal("expired quote was submitted")
+	}
+}
