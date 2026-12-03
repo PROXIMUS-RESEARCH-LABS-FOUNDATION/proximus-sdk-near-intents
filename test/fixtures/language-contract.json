@@ -1,0 +1,159 @@
+{
+  "cases": [
+    {
+      "name": "exact quote deposit",
+      "input": {
+        "request_id": "near_quote_1",
+        "origin": "https://app.example",
+        "origin_asset": "nep141:wrap.near",
+        "destination_asset": "nep141:eth.omft.near",
+        "amount": "100000000000000000000000",
+        "recipient": "0x1111111111111111111111111111111111111111",
+        "refund_to": "alice.near",
+        "deposit_address": "deposit.near",
+        "deadline": "2099-01-01T00:00:00Z",
+        "slippage_bps": 100
+      },
+      "expected": {
+        "request_id": "near_quote_1",
+        "origin": "https://app.example",
+        "network": "agent",
+        "action_type": "agent_action",
+        "payload": {
+          "protocol": "near_intents",
+          "operation": "deposit",
+          "origin_asset": "nep141:wrap.near",
+          "destination_asset": "nep141:eth.omft.near",
+          "amount": "100000000000000000000000",
+          "recipient": "0x1111111111111111111111111111111111111111",
+          "refund_to": "alice.near",
+          "deposit_address": "deposit.near",
+          "deadline": "2099-01-01T00:00:00Z",
+          "slippage_bps": 100
+        }
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "name": "amount 0",
+      "input": {
+        "request_id": "near_quote_1",
+        "origin": "https://app.example",
+        "origin_asset": "nep141:wrap.near",
+        "destination_asset": "nep141:eth.omft.near",
+        "amount": "0",
+        "recipient": "0x1111111111111111111111111111111111111111",
+        "refund_to": "alice.near",
+        "deposit_address": "deposit.near",
+        "deadline": "2099-01-01T00:00:00Z",
+        "slippage_bps": 100
+      }
+    },
+    {
+      "name": "amount 1e24",
+      "input": {
+        "request_id": "near_quote_1",
+        "origin": "https://app.example",
+        "origin_asset": "nep141:wrap.near",
+        "destination_asset": "nep141:eth.omft.near",
+        "amount": "1e24",
+        "recipient": "0x1111111111111111111111111111111111111111",
+        "refund_to": "alice.near",
+        "deposit_address": "deposit.near",
+        "deadline": "2099-01-01T00:00:00Z",
+        "slippage_bps": 100
+      }
+    },
+    {
+      "name": "amount 10",
+      "input": {
+        "request_id": "near_quote_1",
+        "origin": "https://app.example",
+        "origin_asset": "nep141:wrap.near",
+        "destination_asset": "nep141:eth.omft.near",
+        "amount": 10,
+        "recipient": "0x1111111111111111111111111111111111111111",
+        "refund_to": "alice.near",
+        "deposit_address": "deposit.near",
+        "deadline": "2099-01-01T00:00:00Z",
+        "slippage_bps": 100
+      }
+    },
+    {
+      "name": "slippage_bps 10001",
+      "input": {
+        "request_id": "near_quote_1",
+        "origin": "https://app.example",
+        "origin_asset": "nep141:wrap.near",
+        "destination_asset": "nep141:eth.omft.near",
+        "amount": "100000000000000000000000",
+        "recipient": "0x1111111111111111111111111111111111111111",
+        "refund_to": "alice.near",
+        "deposit_address": "deposit.near",
+        "deadline": "2099-01-01T00:00:00Z",
+        "slippage_bps": 10001
+      }
+    },
+    {
+      "name": "slippage_bps 0.1",
+      "input": {
+        "request_id": "near_quote_1",
+        "origin": "https://app.example",
+        "origin_asset": "nep141:wrap.near",
+        "destination_asset": "nep141:eth.omft.near",
+        "amount": "100000000000000000000000",
+        "recipient": "0x1111111111111111111111111111111111111111",
+        "refund_to": "alice.near",
+        "deposit_address": "deposit.near",
+        "deadline": "2099-01-01T00:00:00Z",
+        "slippage_bps": 0.1
+      }
+    },
+    {
+      "name": "origin_asset ",
+      "input": {
+        "request_id": "near_quote_1",
+        "origin": "https://app.example",
+        "origin_asset": "",
+        "destination_asset": "nep141:eth.omft.near",
+        "amount": "100000000000000000000000",
+        "recipient": "0x1111111111111111111111111111111111111111",
+        "refund_to": "alice.near",
+        "deposit_address": "deposit.near",
+        "deadline": "2099-01-01T00:00:00Z",
+        "slippage_bps": 100
+      }
+    },
+    {
+      "name": "deadline tomorrow",
+      "input": {
+        "request_id": "near_quote_1",
+        "origin": "https://app.example",
+        "origin_asset": "nep141:wrap.near",
+        "destination_asset": "nep141:eth.omft.near",
+        "amount": "100000000000000000000000",
+        "recipient": "0x1111111111111111111111111111111111111111",
+        "refund_to": "alice.near",
+        "deposit_address": "deposit.near",
+        "deadline": "tomorrow",
+        "slippage_bps": 100
+      }
+    },
+    {
+      "name": "deposit_address ",
+      "input": {
+        "request_id": "near_quote_1",
+        "origin": "https://app.example",
+        "origin_asset": "nep141:wrap.near",
+        "destination_asset": "nep141:eth.omft.near",
+        "amount": "100000000000000000000000",
+        "recipient": "0x1111111111111111111111111111111111111111",
+        "refund_to": "alice.near",
+        "deposit_address": "",
+        "deadline": "2099-01-01T00:00:00Z",
+        "slippage_bps": 100
+      }
+    }
+  ]
+}
