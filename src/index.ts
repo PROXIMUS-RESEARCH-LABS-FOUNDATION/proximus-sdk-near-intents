@@ -23,3 +23,10 @@ export function createNearIntentsClient(options: ClientOptions) {
  const client = createClient(options);
  return Object.freeze({ ...client, reviewIntent: (input: NearIntent, options?: RequestOptions) => client.review(nearIntentAction(input), options) });
 }
+
+/** Native NEAR transfer intent. The application must submit these exact fields. */
+export function nearTransferAction(input: {requestId: string; origin: string; network: "mainnet" | "testnet"; sender: string; recipient: string; yoctoNear: string | bigint}): ReviewAction {
+ if (!["mainnet", "testnet"].includes(input.network) || ![input.sender,input.recipient].every(a=>/^(?:[a-z0-9]+[-_.])*[a-z0-9]+$/.test(a)&&a.length>=2&&a.length<=64)) throw new ProximusError("Invalid NEAR account or network.", "VALIDATION");
+ const amount=integer(input.yoctoNear,"yoctoNEAR");if(amount==="0")throw new ProximusError("Transfer amount must be positive.","VALIDATION");
+ return validateAction({request_id:input.requestId,origin:input.origin,network:"agent",action_type:"agent_action",account:input.sender,context:{near_network:input.network},payload:{protocol:"near_transfer",recipient:input.recipient,amount}});
+}

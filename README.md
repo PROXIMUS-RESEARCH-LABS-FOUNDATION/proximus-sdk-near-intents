@@ -2,6 +2,19 @@
 
 Review a NEAR Intents ORIGIN_CHAIN deposit quote before your application transfers funds. TypeScript, JavaScript, server-side Next.js, Python, Go and Rust share the same review envelope and allow-only execution guard.
 
+
+## Protected execution in alpha.2
+
+All four language packages include protected execution and native security fee APIs. Use `protectAndExecute` in TypeScript/JavaScript, `protect_and_execute` in Python/Rust or `ProtectAndExecute` in Go. These methods require an exact action binding, matching environment, completed required checks, a live decision and an atomic server execution claim. A replay never invokes the callback. Use the claim execution ID as your payment-provider idempotency key and reconcile uncertain outcomes before retrying.
+
+The default required checks are `action_rules` and `decoded_effects`. Request `isolation_forest`, `hidden_markov` or `threat_intelligence` when your workflow requires them. Missing artifacts or evidence stop protected execution. `withContext` / `with_context` / `WithContext` attaches backend-derived observations without replacing existing chain fields.
+
+The client exposes fee availability, quote and settlement methods. A quote never transfers funds. The application obtains payer consent and uses its existing signer. Missing fee destinations or tariffs return unavailable. Fees currently support configured native EVM, SOL, BTC and NEAR transfers. PSP application fees, token fees, automatic splitting and refunds require separate adapters.
+
+Existing review-only and callback helpers remain compatibility APIs. Use the protected client workflow for server authorization. A legacy self-hosted reference gateway without the new endpoints fails closed and cannot authorize these calls.
+
+See the [complete integration contract](https://www.proximus.sh/documentation/security-protected-execution) for all languages, HTTP/MCP methods, data handling and supported decoding. The 146-entry catalog is coverage metadata, not a claim that every threat detector ran. Runtime model coverage depends on a promoted artifact and matching input features.
+
 ## Contract
 
 This package calls the existing PROXIMUS `/v1/review/action` API using `network: agent` and `action_type: agent_action`. It supplies quote context under `payload.protocol: near_intents`. It does not add a native NEAR transaction decoder, guarantee settlement, validate a provider signature, generate signed intents or perform a transfer.
@@ -10,14 +23,19 @@ Obtain the quote directly from the official [1Click API](https://docs.agentsonin
 
 ## Install
 
-Version `0.2.0-alpha.1`, Python `0.2.0a1`, Apache-2.0. Registry publication is pending. Build this repository or install the verified downloads from [SDK installation](https://www.proximus.sh/documentation/sdk-installation). Never install an unverified lookalike package.
+Version `0.2.0-alpha.2`, Python `0.2.0a2`, Apache-2.0. Create a key in your PROXIMUS dashboard and use the public package instructions in [SDK installation](https://www.proximus.sh/documentation/sdk-installation). Never install an unverified lookalike package.
 
 ```sh
-npm install
-npm run build
-npm test
-npm pack
+npm install @proximus/sdk-near-intents@0.2.0-alpha.2
 ```
+
+The same release is available directly from PROXIMUS:
+
+```sh
+npm install https://www.proximus.sh/sdk/proximus-sdk-near-intents-0.2.0-alpha.2.tgz
+```
+
+The installed client connects to `https://api.proximus.sh`. Customers do not deploy the security engine or clone this repository.
 
 ## TypeScript and JavaScript
 

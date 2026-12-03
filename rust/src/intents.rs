@@ -146,3 +146,12 @@ pub fn review_and_submit_intent<T>(
         cancel,
     )
 }
+
+#[derive(Clone,Debug,serde::Serialize,serde::Deserialize)]
+pub struct NearTransfer {pub request_id:String,pub origin:String,pub network:String,pub sender:String,pub recipient:String,pub yocto_near:String}
+pub fn near_transfer_action(input:&NearTransfer)->Result<Action>{
+ let valid_account=|s:&str|s.len()>=2&&s.len()<=64&&s.split(['.','-','_']).all(|part|!part.is_empty()&&part.bytes().all(|c|c.is_ascii_lowercase()||c.is_ascii_digit()));
+ if !matches!(input.network.as_str(),"mainnet"|"testnet")||!valid_account(&input.sender)||!valid_account(&input.recipient)||input.yocto_near=="0"{return Err(invalid("Invalid native NEAR transfer."))}
+ integer(&input.yocto_near,None)?;
+ action(serde_json::json!({"request_id":input.request_id,"origin":input.origin,"network":"agent","action_type":"agent_action","account":input.sender,"context":{"near_network":input.network},"payload":{"protocol":"near_transfer","recipient":input.recipient,"amount":input.yocto_near}}))
+}

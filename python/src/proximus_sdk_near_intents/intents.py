@@ -42,3 +42,13 @@ def review_and_submit_intent(p: NearIntent, reviewer, submit, *, cancel=None):
 class NearIntentsClient(Client):
     def review_intent(self, p: NearIntent, *, cancel=None):
         return self.review(near_intent_action(p), cancel=cancel)
+
+
+def near_transfer_action(*, request_id, origin, network, sender, recipient, yocto_near):
+    import re
+    if network not in ("mainnet", "testnet") or not all(isinstance(a, str) and 2 <= len(a) <= 64 and re.fullmatch(r"(?:[a-z0-9]+[-_.])*[a-z0-9]+", a) for a in (sender, recipient)):
+        invalid("Invalid NEAR account or network.")
+    amount = integer(yocto_near, "yoctoNEAR")
+    if amount == "0":
+        invalid("Transfer amount must be positive.")
+    return Action(request_id, "agent", "agent_action", origin, {"protocol": "near_transfer", "recipient": recipient, "amount": amount}, account=sender, context={"near_network": network}).validated()
