@@ -16,7 +16,7 @@ Obtain the quote directly from the official [1Click API](https://docs.agentsonin
 
 ## Install
 
-Version `0.2.0-alpha.3`, Python `0.2.0a3`, Apache-2.0. Build this repository or install the verified downloads from [SDK installation](https://www.proximus.sh/documentation/sdk-installation). Never install an unverified lookalike package.
+Version `0.2.0-alpha.4`, Python `0.2.0a4`, Apache-2.0. Build this repository or install the verified downloads from [SDK installation](https://www.proximus.sh/documentation/sdk-installation). Never install an unverified lookalike package.
 
 ```sh
 npm install

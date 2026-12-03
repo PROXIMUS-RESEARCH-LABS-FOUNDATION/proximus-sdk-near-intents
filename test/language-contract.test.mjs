@@ -1,3 +1,4 @@
+import {authorization} from './authorization.mjs';
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import assert from "node:assert/strict";
@@ -12,6 +13,6 @@ import { reviewAndSubmitIntent } from "../dist/esm/index.js";
 test("an allowed review cannot submit an expired quote", async () => {
  const value=Object.fromEntries(Object.entries({...fixture.cases[0].input,deadline:"2000-01-01T00:00:00Z"}).map(([k,v])=>[aliases[k]??k,v]));
  let submitted=false;
- await assert.rejects(reviewAndSubmitIntent(value,async action=>({ok:true,request_id:action.request_id,analysis_status:"completed",verdict:"allow",risk_score:0,environment:"sandbox"}),async()=>{submitted=true;}),error=>error.code==="EXPIRED_QUOTE");
+ await assert.rejects(reviewAndSubmitIntent(value,async action=>authorization(action),async()=>{submitted=true;}),error=>error.code==="EXPIRED_QUOTE");
  assert.equal(submitted,false);
 });

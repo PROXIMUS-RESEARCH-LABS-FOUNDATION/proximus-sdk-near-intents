@@ -4,16 +4,16 @@ Review NEAR transfers and verified NEAR Intents deposit quotes before moving fun
 
 ## Install
 
-Version `0.2.0-alpha.3`, Python `0.2.0a3`, Apache-2.0. Create a key in your PROXIMUS dashboard and use the public package instructions in [SDK installation](https://www.proximus.sh/documentation/sdk-installation). Never install an unverified lookalike package.
+Version `0.2.0-alpha.4`, Python `0.2.0a4`, Apache-2.0. Create a key in your PROXIMUS dashboard and use the public package instructions in [SDK installation](https://www.proximus.sh/documentation/sdk-installation). Never install an unverified lookalike package.
 
 ```sh
-npm install @proximuslabs/sdk-near-intents@0.2.0-alpha.3
+npm install @proximuslabs/sdk-near-intents@0.2.0-alpha.4
 ```
 
 The same release is available directly from PROXIMUS:
 
 ```sh
-npm install https://www.proximus.sh/sdk/proximuslabs-sdk-near-intents-0.2.0-alpha.3.tgz
+npm install https://www.proximus.sh/sdk/proximuslabs-sdk-near-intents-0.2.0-alpha.4.tgz
 ```
 
 The installed client connects to `https://api.proximus.sh`. Customers do not deploy the security engine or clone this repository.
@@ -76,4 +76,4 @@ Bug reports, examples and pull requests are welcome. Read [CONTRIBUTING.md](CONT
 
 ## License
 
-Apache-2.0. Copyright PROXIMUS Research Labs Foundation. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Copyright 2026 PROXIMUS Research Labs Foundation. The SDK is licensed under Apache 2.0, which permits integration, modification and commercial use subject to its terms. The license grants permission to use the code, it does not transfer copyright or grant rights to PROXIMUS trademarks. Hosted services have separate access and pricing terms. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
