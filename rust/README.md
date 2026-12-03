@@ -35,7 +35,7 @@ npm pack
 ## TypeScript and JavaScript
 
 ```ts
-import { createNearIntentsClient, reviewAndSubmitIntent } from "@proximus/sdk-near-intents";
+import { createNearIntentsClient, reviewAndSubmitIntent } from "@proximuslabs/sdk-near-intents";
 const client = createNearIntentsClient({ apiKey: process.env.PROXIMUS_API_KEY! });
 const intent = {
   requestId: crypto.randomUUID(), origin: "https://your-app.example",

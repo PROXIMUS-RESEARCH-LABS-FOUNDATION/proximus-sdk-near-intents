@@ -26,13 +26,13 @@ Obtain the quote directly from the official [1Click API](https://docs.agentsonin
 Version `0.2.0-alpha.2`, Python `0.2.0a2`, Apache-2.0. Create a key in your PROXIMUS dashboard and use the public package instructions in [SDK installation](https://www.proximus.sh/documentation/sdk-installation). Never install an unverified lookalike package.
 
 ```sh
-npm install @proximus/sdk-near-intents@0.2.0-alpha.2
+npm install @proximuslabs/sdk-near-intents@0.2.0-alpha.2
 ```
 
 The same release is available directly from PROXIMUS:
 
 ```sh
-npm install https://www.proximus.sh/sdk/proximus-sdk-near-intents-0.2.0-alpha.2.tgz
+npm install https://www.proximus.sh/sdk/proximuslabs-sdk-near-intents-0.2.0-alpha.2.tgz
 ```
 
 The installed client connects to `https://api.proximus.sh`. Customers do not deploy the security engine or clone this repository.
@@ -40,7 +40,7 @@ The installed client connects to `https://api.proximus.sh`. Customers do not dep
 ## TypeScript and JavaScript
 
 ```ts
-import { createNearIntentsClient, reviewAndSubmitIntent } from "@proximus/sdk-near-intents";
+import { createNearIntentsClient, reviewAndSubmitIntent } from "@proximuslabs/sdk-near-intents";
 const client = createNearIntentsClient({ apiKey: process.env.PROXIMUS_API_KEY! });
 const intent = {
   requestId: crypto.randomUUID(), origin: "https://your-app.example",
