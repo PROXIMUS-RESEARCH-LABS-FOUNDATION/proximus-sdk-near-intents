@@ -55,5 +55,8 @@
   "bugs": {
     "url": "https://github.com/PROXIMUS-RESEARCH-LABS-FOUNDATION/proximus-sdk-near-intents/issues"
   },
-  "homepage": "https://www.proximus.sh/documentation/sdk-near-intents"
+  "homepage": "https://www.proximus.sh/documentation/sdk-near-intents",
+  "dependencies": {
+    "decimal.js": "10.6.0"
+  }
 }

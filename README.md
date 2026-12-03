@@ -32,7 +32,7 @@ const intent = {
 };
 const review = await client.reviewIntent(intent);
 console.log(review.verdict);
-// In your backend, use reviewAndSubmitIntent(intent, client.review, submitTransfer).
+// In your backend, use reviewAndSubmitIntent(intent, action => client.authorize(action), submitTransfer).
 // submitTransfer must use the reviewed action, independent wallet idempotency,
 // your user's approval and current provider quote. Never transfer this example.
 ```
@@ -68,7 +68,7 @@ See the [integration guide](https://www.proximus.sh/documentation/security-prote
 
 ## Transport
 
-Scoped server API keys only. `review:write` submits a review and `reviews:read` retrieves one. The default origin is `https://api.proximus.sh`. Self-hosted HTTPS origins and local loopback HTTP are supported. Redirects and automatic retries are disabled. Reuse the same review ID and exact body after an uncertain response. Poll the external provider separately for swap settlement.
+Scoped server API keys only. `review:write` submits a review, `reviews:read` retrieves one and `security:execute` authorizes execution. The default origin is `https://api.proximus.sh`. Self-hosted HTTPS origins and local loopback HTTP are supported. Redirects and automatic retries are disabled. Reuse the same review ID and exact body after an uncertain response. Poll the external provider separately for swap settlement.
 
 ## Contributing
 

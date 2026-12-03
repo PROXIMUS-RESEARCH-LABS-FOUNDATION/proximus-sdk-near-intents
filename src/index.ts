@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 export * from "./core.js";
+export * from "./payment.js";
 import { createClient, integer, text, validateAction, reviewAndExecute, ProximusError, type ClientOptions, type RequestOptions, type Reviewer, type ReviewAction } from "./core.js";
 export interface NearIntent {
  requestId: string; origin: string; originAsset: string; destinationAsset: string; amount: string | bigint;
