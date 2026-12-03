@@ -39,7 +39,7 @@ const intent = {
 };
 const review = await client.reviewIntent(intent);
 console.log(review.verdict);
-// In your backend, use reviewAndSubmitIntent(intent, client.review, submitTransfer).
+// For execution, use a backend reviewer that calls client.authorize with a durable executionId.
 // submitTransfer must use the reviewed action, independent wallet idempotency,
 // your user's approval and current provider quote. Never transfer this example.
 ```
