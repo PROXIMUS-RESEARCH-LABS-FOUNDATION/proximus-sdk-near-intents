@@ -7,3 +7,6 @@ pub use intents::*;
 
 mod protection;
 pub use protection::*;
+
+mod payment;
+pub use payment::*;

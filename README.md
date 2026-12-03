@@ -4,16 +4,16 @@ Review NEAR transfers and verified NEAR Intents deposit quotes before moving fun
 
 ## Install
 
-Version `0.2.0-alpha.4`, Python `0.2.0a4`, Apache-2.0. Create a key in your PROXIMUS dashboard and use the public package instructions in [SDK installation](https://www.proximus.sh/documentation/sdk-installation). Never install an unverified lookalike package.
+Version `0.2.0-alpha.5`, Python `0.2.0a5`, Apache-2.0. Create a key in your PROXIMUS dashboard and use the public package instructions in [SDK installation](https://www.proximus.sh/documentation/sdk-installation). Never install an unverified lookalike package.
 
 ```sh
-npm install @proximuslabs/sdk-near-intents@0.2.0-alpha.4
+npm install @proximuslabs/sdk-near-intents@0.2.0-alpha.5
 ```
 
 The same release is available directly from PROXIMUS:
 
 ```sh
-npm install https://www.proximus.sh/sdk/proximuslabs-sdk-near-intents-0.2.0-alpha.4.tgz
+npm install https://www.proximus.sh/sdk/proximuslabs-sdk-near-intents-0.2.0-alpha.5.tgz
 ```
 
 The installed client connects to `https://api.proximus.sh`. Customers do not deploy the security engine or clone this repository.
@@ -77,3 +77,11 @@ Bug reports, examples and pull requests are welcome. Read [CONTRIBUTING.md](CONT
 ## License
 
 Copyright 2026 PROXIMUS Research Labs Foundation. The SDK is licensed under Apache 2.0, which permits integration, modification and commercial use subject to its terms. The license grants permission to use the code, it does not transfer copyright or grant rights to PROXIMUS trademarks. Hosted services have separate access and pricing terms. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+## Payment fee estimates
+
+Use `estimatePaymentFees` to calculate the PROXIMUS curve, partner fees and a network-cost reserve in exact atomic units. `prepareAndExecutePayment` calls your existing provider to prepare the complete unsigned payment, reviews that final action and invokes execution once after authorization. Include every fee recipient and amount before review.
+
+The same workflow is available as `estimate_payment_fees` and `prepare_and_execute_payment` in Python and Rust, and `EstimatePaymentFees` and `PrepareAndExecutePayment` in Go. Amounts use integer strings. The estimate does not sign a transaction or collect a payment.
+
+See [payment integration](https://www.proximus.sh/documentation/sdk-payment-integration) for arguments, return values, examples and supported execution responsibilities.
