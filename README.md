@@ -1,38 +1,19 @@
 # Proximus NEAR Intents SDK
 
-Review a NEAR Intents ORIGIN_CHAIN deposit quote before your application transfers funds. TypeScript, JavaScript, server-side Next.js, Python, Go and Rust share the same review envelope and allow-only execution guard.
-
-
-## Protected execution in alpha.2
-
-All four language packages include protected execution and native security fee APIs. Use `protectAndExecute` in TypeScript/JavaScript, `protect_and_execute` in Python/Rust or `ProtectAndExecute` in Go. These methods require an exact action binding, matching environment, completed required checks, a live decision and an atomic server execution claim. A replay never invokes the callback. Use the claim execution ID as your payment-provider idempotency key and reconcile uncertain outcomes before retrying.
-
-The default required checks are `action_rules` and `decoded_effects`. Request `isolation_forest`, `hidden_markov` or `threat_intelligence` when your workflow requires them. Missing artifacts or evidence stop protected execution. `withContext` / `with_context` / `WithContext` attaches backend-derived observations without replacing existing chain fields.
-
-The client exposes fee availability, quote and settlement methods. A quote never transfers funds. The application obtains payer consent and uses its existing signer. Missing fee destinations or tariffs return unavailable. Fees currently support configured native EVM, SOL, BTC and NEAR transfers. PSP application fees, token fees, automatic splitting and refunds require separate adapters.
-
-Existing review-only and callback helpers remain compatibility APIs. Use the protected client workflow for server authorization. A legacy self-hosted reference gateway without the new endpoints fails closed and cannot authorize these calls.
-
-See the [complete integration contract](https://www.proximus.sh/documentation/security-protected-execution) for all languages, HTTP/MCP methods, data handling and supported decoding. The 146-entry catalog is coverage metadata, not a claim that every threat detector ran. Runtime model coverage depends on a promoted artifact and matching input features.
-
-## Contract
-
-This package calls the existing PROXIMUS `/v1/review/action` API using `network: agent` and `action_type: agent_action`. It supplies quote context under `payload.protocol: near_intents`. It does not add a native NEAR transaction decoder, guarantee settlement, validate a provider signature, generate signed intents or perform a transfer.
-
-Obtain the quote directly from the official [1Click API](https://docs.agentsonintents.com/integration/distribution-channels/1click-api/quickstart/making-a-request). The API creates a deposit address for non-dry ORIGIN_CHAIN quotes. Your application must independently authenticate the provider response and bind the actual transfer recipient and amount to the reviewed deposit quote. INTENTS and CONFIDENTIAL_INTENTS signing flows are outside this deposit helper.
+Review NEAR transfers and verified NEAR Intents deposit quotes before moving funds. Create an API key in your PROXIMUS dashboard, install the SDK and connect to the hosted API.
 
 ## Install
 
-Version `0.2.0-alpha.2`, Python `0.2.0a2`, Apache-2.0. Create a key in your PROXIMUS dashboard and use the public package instructions in [SDK installation](https://www.proximus.sh/documentation/sdk-installation). Never install an unverified lookalike package.
+Version `0.2.0-alpha.3`, Python `0.2.0a3`, Apache-2.0. Create a key in your PROXIMUS dashboard and use the public package instructions in [SDK installation](https://www.proximus.sh/documentation/sdk-installation). Never install an unverified lookalike package.
 
 ```sh
-npm install @proximuslabs/sdk-near-intents@0.2.0-alpha.2
+npm install @proximuslabs/sdk-near-intents@0.2.0-alpha.3
 ```
 
 The same release is available directly from PROXIMUS:
 
 ```sh
-npm install https://www.proximus.sh/sdk/proximuslabs-sdk-near-intents-0.2.0-alpha.2.tgz
+npm install https://www.proximus.sh/sdk/proximuslabs-sdk-near-intents-0.2.0-alpha.3.tgz
 ```
 
 The installed client connects to `https://api.proximus.sh`. Customers do not deploy the security engine or clone this repository.
@@ -77,8 +58,22 @@ For Next.js, construct the client inside a server route. Keep the API key out of
 
 Python exports `NearIntent`, `NearIntentsClient`, `near_intent_action` and `review_and_submit_intent`. Go exports `NearIntent`, `NearIntentAction`, `Client.ReviewIntent` and `ReviewAndSubmitIntent`. Rust exports `NearIntent`, `near_intent_action`, `Client::review_intent` and `review_and_submit_intent`. Native package sources and examples are in `python`, `go` and `rust`.
 
+## Protect an action
+
+Use `protectAndExecute` in JavaScript or TypeScript, `protect_and_execute` in Python or Rust, or `ProtectAndExecute` in Go to review an action before calling your signer or payment provider. The SDK proceeds only when the action is allowed, its required checks completed and its execution authorization is current. Blocked, incomplete and expired reviews stop execution.
+
+Use the returned execution ID for your provider's idempotency key. Retrieve the provider result before retrying an uncertain payment.
+
+See the [integration guide](https://www.proximus.sh/documentation/security-protected-execution) for setup, examples and supported checks. Each review shows which checks completed and whether the action can proceed.
+
 ## Transport
 
 Scoped server API keys only. `review:write` submits a review and `reviews:read` retrieves one. The default origin is `https://api.proximus.sh`. Self-hosted HTTPS origins and local loopback HTTP are supported. Redirects and automatic retries are disabled. Reuse the same review ID and exact body after an uncertain response. Poll the external provider separately for swap settlement.
 
-The shared test suite covers exact request values, cross-language fixtures, allow-only execution, mutation protection, malformed responses, redirects, timeouts and cancellation. Tests use local HTTP fixtures, never live swaps.
+## Contributing
+
+Bug reports, examples and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started and [SECURITY.md](SECURITY.md) to report a vulnerability.
+
+## License
+
+Apache-2.0. Copyright PROXIMUS Research Labs Foundation. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

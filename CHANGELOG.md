@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0-alpha.3
+
+- Simplified installation and protected execution guidance across all languages.
+- Added contributor links and removed internal release notes from package documentation.
+- JavaScript packages use the `@proximuslabs` npm scope.
+
 ## 0.2.0-alpha.2
 
 Initial NEAR Intents deposit review helpers in four languages.
